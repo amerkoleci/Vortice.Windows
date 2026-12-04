@@ -49,6 +49,7 @@ public partial class SubObjectToExportsAssociation : IStateSubObjectDescription,
         native->pSubobjectToAssociate = (StateSubObject.__Native*)subObjectLookup[SubObjectToAssociate].ToPointer();
 
         native->NumExports = Exports?.Length ?? 0;
+        native->pExports = null;
         if (native->NumExports > 0)
         {
             var nativeExports = (IntPtr*)Marshal.AllocHGlobal(IntPtr.Size * native->NumExports);

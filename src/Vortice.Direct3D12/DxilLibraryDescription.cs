@@ -50,6 +50,7 @@ public partial class DxilLibraryDescription : IStateSubObjectDescription, IState
         native->DXILLibrary.pShaderBytecode = UnsafeUtilities.AllocWithData(DxilLibrary.Span);
         native->DXILLibrary.BytecodeLength = (uint)DxilLibrary.Length;
         native->NumExports = Exports?.Length ?? 0;
+        native->pExports = null;
         if (native->NumExports > 0)
         {
             var nativeExports = (ExportDescription.__Native*)UnsafeUtilities.Alloc<ExportDescription.__Native>(native->NumExports);
@@ -76,7 +77,7 @@ public partial class DxilLibraryDescription : IStateSubObjectDescription, IState
                 Exports[i].__MarshalFree(ref nativeLibrary.pExports[i]);
             }
 
-            Marshal.FreeHGlobal((IntPtr)nativeLibrary.pExports);
+            UnsafeUtilities.Free(nativeLibrary.pExports);
         }
 
         Marshal.FreeHGlobal(pDesc);

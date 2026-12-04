@@ -47,7 +47,7 @@ public partial class InputLayoutDescription
                 Elements![i].__MarshalFree(ref @ref.pInputElementDescs[i]);
             }
 
-            Marshal.FreeHGlobal((IntPtr)@ref.pInputElementDescs);
+            UnsafeUtilities.Free(@ref.pInputElementDescs);
         }
     }
 
