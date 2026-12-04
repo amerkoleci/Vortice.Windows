@@ -43,6 +43,7 @@ public partial class DxilSubObjectToExportsAssociation : IStateSubObjectDescript
         __Native* native = (__Native*)Marshal.AllocHGlobal(sizeof(__Native));
         native->pSubobjectToAssociate = Marshal.StringToHGlobalUni(SubObjectToAssociate);
         native->NumExports = Exports?.Length ?? 0;
+        native->pExports = null;
         if (native->NumExports > 0)
         {
             var nativeExports = (IntPtr*)Marshal.AllocHGlobal(IntPtr.Size * native->NumExports);

@@ -43,6 +43,7 @@ public partial class ExistingCollectionDescription : IStateSubObjectDescription,
 
         native->pExistingCollection = MarshallingHelpers.ToCallbackPtr<ID3D12StateObject>(ExistingCollection);
         native->NumExports = Exports?.Length ?? 0;
+        native->pExports = null;
         if (native->NumExports > 0)
         {
             var nativeExports = (ExportDescription.__Native*)UnsafeUtilities.Alloc<ExportDescription.__Native>(native->NumExports);
@@ -69,7 +70,7 @@ public partial class ExistingCollectionDescription : IStateSubObjectDescription,
                 Exports[i].__MarshalFree(ref nativeLibrary.pExports[i]);
             }
 
-            Marshal.FreeHGlobal((IntPtr)nativeLibrary.pExports);
+            UnsafeUtilities.Free(nativeLibrary.pExports);
         }
 
         Marshal.FreeHGlobal(pDesc);
