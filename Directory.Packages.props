@@ -12,15 +12,15 @@
     
     <PackageVersion Include="Vortice.Mathematics" Version="2.1.0" />
     <PackageVersion Include="SharpGen.Runtime.COM" Version="$(SharpGenVersion)" />
-    <PackageVersion Include="Vortice.Dxc.Native" Version="1.0.5" />
+    <PackageVersion Include="Vortice.Dxc.Native" Version="1.0.6" />
     <PackageVersion Include="Vortice.D3D12MA.Native" Version="1.0.2" />
     
-    <PackageVersion Include="Microsoft.Windows.CsWin32" Version="0.3.269" />
+    <PackageVersion Include="Microsoft.Windows.CsWin32" Version="0.3.371" />
     <PackageVersion Include="Microsoft.WindowsAppSDK" Version="1.8.260209005" />
 
-    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.0.1" />
-    <PackageVersion Include="NUnit" Version="4.4.0" />
-    <PackageVersion Include="NUnit3TestAdapter" Version="5.2.0" />
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
+    <PackageVersion Include="NUnit" Version="5.0.0" />
+    <PackageVersion Include="NUnit3TestAdapter" Version="6.4.0" />
   </ItemGroup>
 
 </Project>

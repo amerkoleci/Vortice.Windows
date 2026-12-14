@@ -1,9 +1,13 @@
 # Changelog
 
-Current Stable Release:    3.8.3 (February 2026)
+Current Stable Release:    3.9.0 (December 2026)
 
 -----------------------------------------------
-Release:     3.8.x (August 2026)
+Release:     4.0.0 (June 2027)
+- [ENH] General: Drop .net8.0, .net9.0 and support only .net10.0 and .net11.0 (relative net10.0-windows and net11.0-windows)
+- 
+-----------------------------------------------
+Release:     3.9.0 (December 2026)
 - [ENH] DirectML: Expose ActivationGelu, ActivationSoftmax1 and MultiheadAttention operators
 - [ENH] DirectML: Expose ActivationSwish operator
 - [ENH] DirectML: Expose MeanVarianceNormalization2 operator
