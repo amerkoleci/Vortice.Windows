@@ -15,13 +15,15 @@ on:
 jobs:
   build:
     runs-on: windows-latest
-
+    permissions:
+      id-token: write  # enable GitHub OIDC token issuance for this job    
+      
     steps:
     - name: Checkout
-      uses: actions/checkout@v5
+      uses: actions/checkout@v7
 
     - name: Setup .NET SDK
-      uses: actions/setup-dotnet@v4
+      uses: actions/setup-dotnet@v6
       with:
         global-json-file: ./global.json
 
@@ -31,6 +33,13 @@ jobs:
     - name: Test D3D12MemoryAllocator
       run: dotnet test tests/Vortice.D3D12MemoryAllocator.Tests/Vortice.D3D12MemoryAllocator.Tests.csproj --configuration Release
 
+    - name: NuGet Login
+      if: github.event_name == 'push'
+      id: login
+      uses: NuGet/login@v1
+      with:
+        user: ${{ secrets.NUGET_USER }}         
+
     - name: Publish to NuGet
       if: github.event_name == 'push'
-      run: dotnet nuget push artifacts/**/*.nupkg -s "https://api.nuget.org/v3/index.json" -k ${{secrets.NUGET_TOKEN}} --skip-duplicate
+      run: dotnet nuget push artifacts/**/*.nupkg --api-key ${{steps.login.outputs.NUGET_API_KEY}} --skip-duplicate --source https://api.nuget.org/v3/index.json
